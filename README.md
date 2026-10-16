@@ -4,7 +4,7 @@ The LoCo Pro Wrestling press kit (EPK). Single-page static site, no build step.
 
 - **Domain:** `press.locopro.pw` (set in `CNAME`)
 - **Audience:** local press and community calendars. See the audience decision in
-  `/Volumes/LaCie 2TB/locoprowrestling/.knowledgebase/operations/press-kit-content-packet.md`.
+  `/Users/gecko/locoprowrestling/.knowledgebase/operations/press-kit-content-packet.md`.
 - **Deploy model:** plain root serve. GitHub Pages serves the repo root on push.
   Everything in this repo goes live, including `downloads/`, which is intended.
 
@@ -17,13 +17,13 @@ python3 -m http.server 8080
 ## Content source
 
 All copy comes from the content packet at
-`/Volumes/LaCie 2TB/locoprowrestling/.knowledgebase/operations/press-kit-content-packet.md`.
+`/Users/gecko/locoprowrestling/.knowledgebase/operations/press-kit-content-packet.md`.
 Edit the packet first, then this page, so the two do not drift.
 
 Every fact on the page is verified against
-`/Volumes/LaCie 2TB/locoprowrestling/.knowledgebase/operations/`. Before publishing any
+`/Users/gecko/locoprowrestling/.knowledgebase/operations/`. Before publishing any
 change, run the release gate in
-`/Volumes/LaCie 2TB/locoprowrestling/.knowledgebase/operations/public-copy-canon-preflight.md`.
+`/Users/gecko/locoprowrestling/.knowledgebase/operations/public-copy-canon-preflight.md`.
 
 ## Photo credit, required
 
@@ -32,7 +32,7 @@ The credit line is `Photo by CMRice Photography`, one word, capital C, capital M
 It appears on every gallery caption, in the page footer, and as `PHOTO-CREDIT.txt` inside
 both download ZIPs. Do not remove it.
 
-Source library: `/Volumes/LaCie 2TB/locoprowrestling/characterCreator/CMR`.
+Source library: `/Users/gecko/locoprowrestling/characterCreator/CMR`.
 Web copies are resized to 1400 px wide; the print copies in `downloads/press-photos-print/`
 are the untouched 2048 px originals.
 
@@ -40,12 +40,12 @@ are the untouched 2048 px originals.
 
 **Query the photo tagger. Do not start an identification pass.**
 
-`/Volumes/LaCie 2TB/locoprowrestling/characterCreator/photo-tagger/tags.json` maps every
+`/Users/gecko/locoprowrestling/characterCreator/photo-tagger/tags.json` maps every
 tagged CMR photo to the wrestlers in it, using the 38 canonical tokens in `roster.json`.
 `captions.json` alongside it adds match context for 114 photos.
 
 ```sh
-cd "/Volumes/LaCie 2TB/locoprowrestling/characterCreator/photo-tagger"
+cd "/Users/gecko/locoprowrestling/characterCreator/photo-tagger"
 python3 -c "import json;t=json.load(open('tags.json'));print([k for k,v in t.items() if 'Johnny Crash' in (v or [])][:10])"
 ```
 
@@ -79,7 +79,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage();
   await p.goto('http://localhost:8099/', { waitUntil: 'networkidle' });
   await p.emulateMedia({ media: 'print' });
-  await p.pdf({ path: '/Volumes/LaCie 2TB/locoprowrestling/LoCoProWebsites/presskit/downloads/loco-pro-wrestling-press-kit.pdf', format: 'Letter', printBackground: true, margin: { top: '0.4in', bottom: '0.4in', left: '0.4in', right: '0.4in' } });
+  await p.pdf({ path: '/Users/gecko/locoprowrestling/LoCoProWebsites/presskit/downloads/loco-pro-wrestling-press-kit.pdf', format: 'Letter', printBackground: true, margin: { top: '0.4in', bottom: '0.4in', left: '0.4in', right: '0.4in' } });
   await b.close();
 })();
 "
@@ -92,4 +92,4 @@ installed Google Chrome through `channel: 'chrome'`.
 
 The `#next-show` block and the ticket-price line go stale the day a show ends. Update them
 and redeploy in the same pass that updates
-`/Volumes/LaCie 2TB/locoprowrestling/.knowledgebase/operations/shows.md`.
+`/Users/gecko/locoprowrestling/.knowledgebase/operations/shows.md`.
