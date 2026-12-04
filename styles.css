@@ -142,7 +142,7 @@ h1, h2, h3 { font-family: "Bebas Neue", "Oswald", sans-serif; font-weight: 400; 
   body { background: #fff; color: #111; font-size: 10.5pt; line-height: 1.4; }
   a { color: #111; border: 0; text-decoration: none; }
   .nav, .hero-contact, .hero-note, #story, #roster, #video, #photos, #downloads,
-  .footer-social, .pull, .showcard-poster, #last-stand, .section-nav { display: none; }
+  .footer-social, .footer-est, .pull, .showcard-poster, #last-stand, .section-nav { display: none; }
   .hero { border: 0; background: #fff; }
   .hero-inner { padding: 0 0 .12in; }
   .hero h1 { font-size: 26pt; color: #111; line-height: 1; margin-bottom: .06in; }
